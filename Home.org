@@ -18,7 +18,9 @@ function* watchFooBar() {
       const payload = yield call(api.fetchFoo);
     }
     catch(e) {
+      // 例外クラス名とメッセージを取得
       const { message, name } = e.response.data.status.errors;
+      // dispatch
       yield put(commons.openException(name, message));
     }
   }
