@@ -1,4 +1,5 @@
-* document
-- list
-  - foo1
-  - foo2
+* 例外系のエラー表示用コンポーネントについて
+
+#+begin_src js
+const foo = {id: 1, name: "foo"};
+#+end_src
