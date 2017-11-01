@@ -1,3 +1,5 @@
+#+STARTUP: indent
+
 * API仕様、共通化部品、ルールなどなど
 ** 例外系のエラー表示用コンポーネント
 
@@ -55,3 +57,16 @@ function* watchFooBar() {
 | PATCH  | /api/v1/role_menus/:role_id/description  | 備考変更                     |
 | PATCH  | /api/v1/role_menus/:role_imenus/:menu_id | menu追加                     |
 | DELETE | /api/v1/role_menus/:role_imenus/:menu_id | menu削除                     |
+
+** サーバサイドのエラークラスについて
+必要があればこのファイル内に順次pushしていく
+- ファイルパス: /server/lib/errors/AppError.js
+
+#+begin_src js
+export class FoobarException extends AppError {
+  constructor(message, body) {
+    super(message, body);
+    this.name = "FoobarException";
+  }
+}
+#+end_src
