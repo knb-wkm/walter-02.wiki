@@ -1,0 +1,4 @@
+* document
+- list
+  - foo1
+  - foo2
