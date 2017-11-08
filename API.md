@@ -37,20 +37,22 @@
 
 | METHOD | url | 備考
 |-|-|-|
-|GET|/api/v1/informations|一覧（全ユーザー）
-|POST|/api/v1/informations|お知らせ登録
-|GET|/api/v1/informations/:user_id|一覧（指定したユーザー）
-|GET|/api/v1/informations/:user_id/count|件数
-|PATCH|/api/v1/informations/:user_id/toggle|既読/未読の切り替え
+|GET|/api/v1/notifications|一覧（全ユーザー）
+|POST|/api/v1/notifications|お知らせ登録
+|GET|/api/v1/notifications/:user_id|一覧（指定したユーザー）
+|GET|/api/v1/notifications/:user_id/count|件数
+|PATCH|/api/v1/notifications/:user_id/toggle|既読/未読の切り替え
+|PATCH|/api/v1/notifications/:user_id/read|既読
+|PATCH|/api/v1/notifications/:user_id/unread|未読
 
 ## 送信する値
 
 ### 登録
 
-[POST]/api/v1/informations
+[POST]/api/v1/notifications
 ``` javascript
 {
-	informations:{
+	notifications:{
 		title: "お知らせのタイトル",
 		body: "お知らせの本文",
 		users: [ "59fae4ca9b041cc381e5ff05", "59fae4ca9b041cc381e5ff04" ] // userの_idの配列
@@ -60,9 +62,9 @@
 
 ### 既読/未読の切り替え
 
-[PATCH]/api/v1/informations/:user_id/toggle
+[PATCH]/api/v1/notifications/:user_id/toggle
 ```javascript
 {
-  informations:[ "5a01621e70f6621ffd9b1bbc","5a01622270f6621ffd9b1bbd" ] // informationsの_idの配列
+  notifications:[ "5a01621e70f6621ffd9b1bbc","5a01622270f6621ffd9b1bbd" ] // informationsの_idの配列
 }
 ```
