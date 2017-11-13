@@ -37,13 +37,13 @@
 
 | METHOD | url | 備考
 |-|-|-|
-|GET|/api/v1/notifications|一覧（全ユーザー）
+|GET|/api/v1/notifications/all|一覧（全ユーザー）
 |POST|/api/v1/notifications|お知らせ登録
-|GET|/api/v1/notifications/:user_id|一覧（指定したユーザー）
+|GET|/api/v1/notifications|一覧（指定したユーザー）
 |GET|/api/v1/notifications/:user_id/count|件数
 |PATCH|/api/v1/notifications/:user_id/toggle|既読/未読の切り替え
-|PATCH|/api/v1/notifications/:user_id/read|既読
-|PATCH|/api/v1/notifications/:user_id/unread|未読
+|PATCH|/api/v1/notifications/read|既読
+|PATCH|/api/v1/notifications/unread|未読
 
 ## 送信する値
 
