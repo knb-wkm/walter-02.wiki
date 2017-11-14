@@ -1,7 +1,6 @@
 #+STARTUP: indent
 
-* API仕様、共通化部品、ルールなどなど
-** 例外系のエラー表示用コンポーネント
+* 例外系のエラー表示用コンポーネント
 
 使い方は以下の通り。
 openExceptionをdispatchするとエラー用のsnackbarが画面上部に表示される。
@@ -29,7 +28,36 @@ function* watchFooBar() {
 }
 #+end_src
 
-** サーバサイドのエラークラスについて
+* メニューおよびファイルの権限API
+** ファイル権限設定API
+| METHOD | url                                            | 備考                        |
+|--------+------------------------------------------------+-----------------------------|
+| POST   | /api/v1/authority_files/files                  | 選択したファイルへのactions |
+| GET    | /api/v1/role_files/                            | 一覧                        |
+| POST   | /api/v1/role_files/                            | 作成                        |
+| GET    | /api/v1/role_files/:role_id                    | 詳細                        |
+| DELETE | /api/v1/role_files/:role_id                    | 削除                        |
+| PATCH  | /api/v1/role_files/:role_id/name               | 名前変更                    |
+| PATCH  | /api/v1/role_files/:role_id/description        | 備考変更                    |
+| PATCH  | /api/v1/role_files/:role_id/actions/:action_id | action追加                  |
+| DELETE | /api/v1/role_files/:role_id/actions/:action_id | action削除                  |
+
+/api/v1/authority_files
+
+** メニュー権限設定API
+| METHOD | url                                      | 備考                         |
+|--------+------------------------------------------+------------------------------|
+| GET    | /api/v1/authority_menus/                 | ログインユーザのメニュー一覧 |
+| GET    | /api/v1/role_menus/                      | 一覧                         |
+| POST   | /api/v1/role_menus/                      | 作成                         |
+| GET    | /api/v1/role_menus/:role_id              | 詳細                         |
+| DELETE | /api/v1/role_menus/:role_id              | 削除                         |
+| PATCH  | /api/v1/role_menus/:role_id/name         | 名前変更                     |
+| PATCH  | /api/v1/role_menus/:role_id/description  | 備考変更                     |
+| PATCH  | /api/v1/role_menus/:role_imenus/:menu_id | menu追加                     |
+| DELETE | /api/v1/role_menus/:role_imenus/:menu_id | menu削除                     |
+
+* サーバサイドのエラークラスについて
 必要があればこのファイル内に順次pushしていく
 - ファイルパス: /server/lib/errors/AppError.js
 
@@ -41,3 +69,27 @@ export class FoobarException extends AppError {
   }
 }
 #+end_src
+
+* ユニットテストについて
+各機能についてチェックすべき項目は以下のとおり
+
+- レスポンスのチェック
+  - 正常系
+    - http(200)
+    - 必要なカラムが含まれているかどうか
+    - カラムの型チェック
+
+  - 異常系
+    - http(400)
+    - status = false
+    - エラーメッセージ概要
+    - エラーメッセージ詳細
+
+- query, bodyのvalidation
+  - undefinedの場合
+  - nullの場合
+  - 空文字の場合
+  - 不正な文字列の場合
+  - ラベル名の重複
+  - ラベル名の文字長(255byte)
+  - 禁止文字が含まれているか
