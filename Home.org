@@ -28,35 +28,6 @@ function* watchFooBar() {
 }
 #+end_src
 
-* メニューおよびファイルの権限API
-** ファイル権限設定API
-| METHOD | url                                            | 備考                        |
-|--------+------------------------------------------------+-----------------------------|
-| POST   | /api/v1/authority_files/files                  | 選択したファイルへのactions |
-| GET    | /api/v1/role_files/                            | 一覧                        |
-| POST   | /api/v1/role_files/                            | 作成                        |
-| GET    | /api/v1/role_files/:role_id                    | 詳細                        |
-| DELETE | /api/v1/role_files/:role_id                    | 削除                        |
-| PATCH  | /api/v1/role_files/:role_id/name               | 名前変更                    |
-| PATCH  | /api/v1/role_files/:role_id/description        | 備考変更                    |
-| PATCH  | /api/v1/role_files/:role_id/actions/:action_id | action追加                  |
-| DELETE | /api/v1/role_files/:role_id/actions/:action_id | action削除                  |
-
-/api/v1/authority_files
-
-** メニュー権限設定API
-| METHOD | url                                      | 備考                         |
-|--------+------------------------------------------+------------------------------|
-| GET    | /api/v1/authority_menus/                 | ログインユーザのメニュー一覧 |
-| GET    | /api/v1/role_menus/                      | 一覧                         |
-| POST   | /api/v1/role_menus/                      | 作成                         |
-| GET    | /api/v1/role_menus/:role_id              | 詳細                         |
-| DELETE | /api/v1/role_menus/:role_id              | 削除                         |
-| PATCH  | /api/v1/role_menus/:role_id/name         | 名前変更                     |
-| PATCH  | /api/v1/role_menus/:role_id/description  | 備考変更                     |
-| PATCH  | /api/v1/role_menus/:role_imenus/:menu_id | menu追加                     |
-| DELETE | /api/v1/role_menus/:role_imenus/:menu_id | menu削除                     |
-
 * サーバサイドのエラークラスについて
 必要があればこのファイル内に順次pushしていく
 - ファイルパス: /server/lib/errors/AppError.js
