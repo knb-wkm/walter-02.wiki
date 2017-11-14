@@ -1,0 +1,41 @@
+* 例外系のエラー表示用コンポーネント
+
+使い方は以下の通り。
+openExceptionをdispatchするとエラー用のsnackbarが画面上部に表示される。
+
+#+begin_src js
+import * as commons from "../actions/commons";
+import { API } from "../apis";
+
+function* watchFooBar() {
+  while (true) {
+    const task = yield take(FOO);
+    const api = new API();
+
+    try {
+      // ここで例外が発生
+      const payload = yield call(api.fetchFoo);
+    }
+    catch(e) {
+      // 例外クラス名とメッセージを取得
+      const { message, name } = e.response.data.status.errors;
+      // dispatch
+      yield put(commons.openException(name, message));
+    }
+  }
+}
+#+end_src
+
+* サーバサイドのエラークラスについて
+必要があればこのファイル内に順次pushしていく
+- ファイルパス: /server/lib/errors/AppError.js
+
+#+begin_src js
+export class FoobarException extends AppError {
+  constructor(message, body) {
+    super(message, body);
+    this.name = "FoobarException";
+  }
+}
+#+end_src
+
