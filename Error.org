@@ -39,3 +39,22 @@ export class FoobarException extends AppError {
 }
 #+end_src
 
+* メッセージ
+- エラーの概要
+  - yyに失敗しました
+  - できませんでした or できませんは廃止の方向
+
+- _id系
+  - 空 => xx_idが空のため yyに失敗しました
+  - oid形式ではない場合 => xx_idが不正のため yyに失敗しました
+  - レコードが存在しない場合 => 指定されたxxが存在しないため yyに失敗しました
+
+- フォーム系
+  - validationErrorに表示させる場合
+    - 短く
+    - xxが空です
+    - xxが長すぎます
+    - xxに禁止文字(\, / , :, *, ?, <, >, |)が含まれています
+
+  - snackbarに表示させる場合
+    - _id系と同じ
