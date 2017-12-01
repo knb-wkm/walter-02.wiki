@@ -18,9 +18,9 @@ function* watchFooBar() {
     }
     catch(e) {
       // メッセージを取得
-      const { message } = e.response.data.status;
-      // dispatch
-      yield put(commons.openException(message));
+      const { message, errors } = e.response.data.status;
+      // dispatch args1: エラー概要、args2: エラー詳細
+      yield put(commons.openException(message, errors.user_id));
     }
   }
 }
