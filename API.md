@@ -68,3 +68,27 @@
   notifications:[ "5a01621e70f6621ffd9b1bbc","5a01622270f6621ffd9b1bbd" ] // informationsの_idの配列
 }
 ```
+
+# ファイル検索API
+
+| METHOD | url | 備考
+|-|-|-|
+|GET| /api/v1/files | queryで取得条件を指定<br> page: 数字<br>dir_id: ディレクトリのID<br>sort: ソート対象のID<br>order:文字列 "asc" or "desc"<br>例：/api/v1/files?page=1&sort=5a31c48b4f846a7b38dad3a6&order=desc
+|GET| /api/v1/files/search |queryで取得条件を指定<br>**q:検索文字列**<br>  page: 数字<br>dir_id: ディレクトリのID<br> sort: ソート対象のID<br>order:文字列 "asc" or "desc"<br>例: /api/v1/files/search?q=value&page=0&sort=5a31c48b4f846a7b38dad3a6&order=desc
+|POST| /api/v1/files/search_detail | JSON形式で検索条件をPOST（下記参照）
+
+## 詳細検索　/api/v1/files/search_detail の検索条件
+``` json
+{
+	// 基本は 検索アイテムID: 条件 の形で指定する
+	"5a31c48b4f846a7b38dad3ac":"value",
+ 	"5a31c48b4f846a7b38dad3a6":{	// 範囲検索は、より大きい(lt)とより小さい(gt)を指定
+		"lt":"2017-12-30T15:00:00.000Z",
+		"gt":"2017-11-30T15:00:00.000Z"
+	},
+	// 以下はソートおよびページネーション
+	"page":0,	// number
+	"sort":"5a31c48b4f846a7b38dad3a6",	// ソート対象のIDを指定
+	"order":"desc"	// "asc" or "desc"
+}
+```
