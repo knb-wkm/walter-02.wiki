@@ -92,3 +92,8 @@
 	"order":"desc"	// "asc" or "desc"
 }
 ```
+
+# Elasticsearchの再インデックス
+| METHOD | url | 備考
+|-|-|-|
+|POST| /api/v1/elasticsearch/reindex | {"_id":[ file._id, ..... ]}
