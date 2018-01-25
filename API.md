@@ -117,8 +117,8 @@
 }
 ```
 ### ファイル名のフォーマットについて
-string形式で指定する。
-{} で囲まれた部分がfile.metainfosの情報に置換される。
-file.metainfosは_idを指定する。
-日付形式のものに限り、{5a617ca2d5f6bf490a7838b6:YYYYMMDDHHmmss}のように日付のフォーマットを指定できる。
-日付のフォーマットはmoment.jsの指定方法 [link](https://momentjs.com/docs/#/parsing/string-format/) に従う
+* string形式で指定する。
+* {} で囲まれた部分がfile.metainfosの情報に置換される。
+* file.metainfosは_idを指定する。
+* 日付形式のものに限り、{5a617ca2d5f6bf490a7838b6:YYYYMMDDHHmmss}のように日付のフォー*マットを指定できる。
+* 日付のフォーマットはmoment.jsの指定方法 [link](https://momentjs.com/docs/#/parsing/string-format/) に従う
