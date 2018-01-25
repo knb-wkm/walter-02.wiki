@@ -97,3 +97,28 @@
 | METHOD | url | 備考
 |-|-|-|
 |POST| /api/v1/elasticsearch/reindex | {"_id":[ file._id, ..... ]}
+
+# ダウンロードファイル名の設定
+
+| METHOD | url | 備考
+|-|-|-|
+|POST| /api/v1/download_info/ |
+|PUT| /api/v1/download_info/\:downloadinfo_id/update | valueのみ更新
+|GET| /api/v1/download_info/\:downloadinfo_type" |
+
+## POST形式
+``` json
+	{
+		"downloadinfo":{
+			"tenant_id": "5a617ca2d5f6bf490a7838af",
+			"type": "file",	// string ダウンロードの種類を指定。現在はfile(ファイルダウンロード)のみ
+			"value": "{5a617ca2d5f6bf490a7838bb}{5a617ca2d5f6bf490a7838b6:YYYYMMDDHHmmss}{extension}"	// string ファイル名のフォーマット。詳細は下記を参照
+		}
+	}
+```
+### ファイル名のフォーマットについて
+	string形式で指定する。
+	{} で囲まれた部分がfile.metainfosの情報に置換される。
+	file.metainfosは_idを指定する。
+	日付形式のものに限り、{5a617ca2d5f6bf490a7838b6:YYYYMMDDHHmmss}のように日付のフォーマットを指定できる。
+	日付のフォーマットはmoment.jsの指定方法 [link](https://momentjs.com/docs/#/parsing/string-format/) に従う
